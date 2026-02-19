@@ -1,0 +1,23 @@
+{:paths ["src"]
+ :deps
+ {org.clojure/clojure {:mvn/version "1.11.1"}
+  org.clojure/tools.cli {:mvn/version "1.0.194"}
+  org.clojure/data.xml {:mvn/version "0.0.8"}
+  amperity/envoy {:mvn/version "0.3.3"}
+  com.stuartsierra/component {:mvn/version "1.0.0"}
+  org.clj-commons/pretty {:mvn/version "2.1"}}
+
+ :aliases
+ {:test
+  {:extra-paths ["test"]
+   :extra-deps {commons-logging/commons-logging {:mvn/version "1.2"}}
+   :jvm-opts ["-Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.NoOpLog"]}
+
+  :dev
+  {:extra-paths ["dev"]
+   :extra-deps {org.clojure/tools.namespace {:mvn/version "1.0.0"}}}
+
+  :coverage
+  {:extra-deps {commons-logging/commons-logging {:mvn/version "1.2"}}
+   :jvm-opts ["-Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.SimpleLog"
+              "-Dorg.apache.commons.logging.simplelog.defaultlog=trace"]}}}
